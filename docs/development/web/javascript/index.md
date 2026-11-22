@@ -15,6 +15,10 @@
 [Modules](es6/modules.md) - `import`, `export`, and module-specific behavior  
 [Promises](es6/promises.md) - basic async values before `async` / `await`
 
+## Streams
+
+[ReadableStream](streams/readable-stream.md) - creation, reading with a reader or `for await...of`, and async data
+
 ## Network
 
 [AJAX](network/ajax.md) - old & new syntax of AJAX requests
