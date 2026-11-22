@@ -8,6 +8,7 @@ HTTP responses can be sent in parts. This is useful when the server produces dat
 
 - [Server](#server) - send text lines with a delay
 - [Client](#client) - read response lines with a stream reader
+- [Client with TextDecoderStream](#client-with-textdecoderstream) - decode response chunks through a stream
 - [Run](#run) - start the server and client
 
 ## Server
@@ -89,6 +90,47 @@ while (true) {
     }
 
     buffer += decoder.decode(value, { stream: true });
+
+    const lines = buffer.split('\n');
+    buffer = lines.pop() || ''; // the last line may be partial - keep it in the buffer
+
+    for (const line of lines) {
+        console.log(line);
+    }
+}
+```
+
+## Client with TextDecoderStream
+
+Alternatively, pipe the response body through `TextDecoderStream` to read strings instead of byte chunks. It handles UTF-8 characters split across chunks and flushes the decoder when the stream ends. Chunks can still contain partial lines, so keep a buffer for line splitting.
+
+```js
+const response = await fetch('http://localhost:3000/stream', {
+    method: 'POST',
+    body: 'start'
+});
+
+if (!response.body) {
+    throw new Error('Response body is not readable');
+}
+
+const reader = response.body
+    .pipeThrough(new TextDecoderStream())
+    .getReader();
+
+let buffer = '';
+
+while (true) {
+    const { value, done } = await reader.read();
+
+    if (done) {
+        if (buffer) {
+            console.log(buffer);
+        }
+        break;
+    }
+
+    buffer += value;
 
     const lines = buffer.split('\n');
     buffer = lines.pop() || ''; // the last line may be partial - keep it in the buffer

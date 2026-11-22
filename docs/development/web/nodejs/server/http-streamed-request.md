@@ -1,6 +1,6 @@
 # AJAX: streamed request
 
-[в†ђ back](../index.md)
+[← back](../index.md)
 
 HTTP requests can be sent in parts. This is useful when you have to upload big data to the server.
 
