@@ -9,6 +9,7 @@ Windows settings, tweaks and software installation.
 [netsh](network/netsh/index.md) — configure network settings  
 [ping](network/ping/index.md) — check connectivity and response times  
 [ipconfig](network/ipconfig/index.md) — inspect IP configuration and DNS settings  
+[ftp](network/ftp/index.md) — transfer files with the Windows command-line client
 
 ## General
 
