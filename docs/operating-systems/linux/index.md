@@ -31,7 +31,8 @@ I'm an openSUSE user, so most information is related to this OS (like usage of `
 [Webcam software](soft/linux-webcam.md) - software for webcam usage  
 [Gimp](soft/linux-gimp.md) - Gimp image editor  
 [Midnight Commander](soft/linux-mc.md) - Midnight Commander console file manager  
-[KDE Partition Manager](soft/linux-kde-partition-manager.md) - manage disks, partitions and file systems
+[KDE Partition Manager](soft/linux-kde-partition-manager.md) - manage disks, partitions and file systems  
+[VirtualBox](soft/linux-vbox.md) - manage virtual machines  
 
 ## Development tools
 
