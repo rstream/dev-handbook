@@ -4,6 +4,12 @@
 
 Windows settings, tweaks and software installation.
 
+## Network
+
+- [netsh](network/netsh/index.md) — configure network settings.
+- [ping](network/ping/index.md) — check connectivity and response times.
+- [ipconfig](network/ipconfig/index.md) — inspect IP configuration and DNS settings.
+
 ## General
 
 [Context menu](general/windows-context-menu.md) - create custom context menu for files and folders
