@@ -22,3 +22,7 @@ Windows settings, tweaks and software installation.
 [Java dev kit](dev/windows-java.md) - install JDK for Windows  
 [PHP](dev/windows-php.md) - install PHP for Windows  
 [SQL](dev/windows-sql.md) - install and set up SQL services for Windows
+
+## Version-specific topics
+
+[Windows NT 4.0 Server](./versions/nt4server/index.md) - Windows NT 4 Server: installation and setup
