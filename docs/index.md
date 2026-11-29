@@ -44,10 +44,12 @@ Setup and tweaks of popular (my favorite) code editors.
 [Visual Studio Code](editors/vscode/index.md) - one of the most popular code editors  
 [Zed](editors/zed/index.md) - fast rust-based code editor  
 
-## Operating systems
+## Operating systems and administration
 
 [Linux](operating-systems/linux/index.md) - Linux installation, setup, apps  
 [Windows](operating-systems/windows/index.md) - Windows apps and tricks
+
+[Retro World]() - retro systems (pre-Internet era)   
 
 ## AI
 
