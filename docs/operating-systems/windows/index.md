@@ -25,4 +25,5 @@ Windows settings, tweaks and software installation.
 
 ## Version-specific topics
 
-[Windows NT 4.0 Server](./versions/nt4server/index.md) - Windows NT 4 Server: installation and setup
+[Windows NT 4.0 Server](./versions/nt4server/index.md) - Windows NT 4 Server: installation and setup  
+[Windows 95](./versions/win95/index.md) - Windows 95 OSR2: installation and setup
