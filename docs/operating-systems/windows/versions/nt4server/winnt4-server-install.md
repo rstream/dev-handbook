@@ -168,7 +168,9 @@ After Windows installation, prepare the data volume using Disk Administrator, fo
 3. Reboot and verify the installed service pack with `winver`.
 4. Install VirtualBox Guest Additions and reboot.
 
-SP6a is cumulative: SP1–SP5 and SP6 are not prerequisites. Earlier service packs were investigated but are not part of the final installation procedure.
+Notes:  
+* Create an environment variable `VBOX_LOG_DEST` with value `nofile` to prevent VirtualBox Guest Additions creating log files on desktop.
+* SP6a is cumulative: SP1–SP5 and SP6 are not prerequisites. Earlier service packs were investigated but are not part of the final installation procedure.
 
 ### Security Rollup — omitted
 
@@ -204,15 +206,3 @@ SP6a is a deliberate departure from the 1996–1997 timeline because Guest Addit
 - [ ] Create a snapshot: `NT4 Server - SP6a - Base Installation`.
 
 The network settings above are the intended lab configuration; not every value or service has been independently verified after installation.
-
-## 8. Next steps
-
-- Connect the virtual modem emulator and configure Windows 95 as a dial-up client.
-- Test AT commands, incoming calls, RAS authentication and PPP.
-- Install DHCP, DNS and WINS separately as part of the networking exercises.
-- Install SUSE Linux 4.2 and introduce Unix-based network services.
-- Join NT4 Workstation to the RETRO domain when studying domain administration.
-
-After adding system components from the original CD, check whether SP6a needs to be reapplied to restore updated system files.
-
-> Keep this legacy system isolated. SP6a and its contemporary network services are not secure by modern standards.
