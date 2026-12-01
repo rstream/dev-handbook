@@ -49,7 +49,7 @@ Setup and tweaks of popular (my favorite) code editors.
 [Linux](operating-systems/linux/index.md) - Linux installation, setup, apps  
 [Windows](operating-systems/windows/index.md) - Windows apps and tricks
 
-[Retro World]() - retro systems (pre-Internet era)   
+[Retro World](retro-world/index.md) - retro systems (pre-Internet era)   
 
 ## AI
 
