@@ -27,3 +27,5 @@ To back up all settings, including manually set colors, run:
 ```
 regedit /e D:\context-settings.reg "HKEY_CURRENT_USER\Software\Eden\ConTEXT"
 ```
+
+**Note:** color settings for custom highlighters (from `*.chl` files) are not stored in the registry. They are stored directly in `*.chl` files - so you need to back up them after you set up your color theme (you need to do this for `bat`/`cmd`).
