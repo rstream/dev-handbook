@@ -73,12 +73,6 @@ netstat -ano | grep -E ':(9000|9001)'
 
 Both TCP ports should have the `LISTENING` status.
 
-To monitor modem traffic and troubleshoot problems:
-
-```bash
-tail -f log/network.log
-```
-
 ## 5. Configure VirtualBox Serial Ports
 
 Power off each virtual machine and open **Settings → Serial Ports → Port 1**.
@@ -109,7 +103,31 @@ Both modem endpoints should now have `ESTABLISHED` connections in addition to th
 
 This confirms that VirtualBox is connected to VirtualModem. Guest-side COM port detection and AT command testing are covered separately.
 
-## 7. Troubleshooting
+## 7. Logs
+
+Logs are written to `log/network.log` relative to the directory where you run `python main.py` (here, `D:\DEV\Retro-web\VirtualModem`). Rotated logs are named `network.log.1` through `network.log.9`; each file is limited to about 16 MiB. Keep `log_level = logging.DEBUG` in `config.py` to see detailed traffic.
+
+Read recent entries and follow new ones in Git Bash:
+
+```bash
+tail -n 50 -f log/network.log
+```
+
+Each line has the format `timestamp|level|source file|line number:message`.
+
+| Message | Meaning |
+| --- | --- |
+| `>0 b'A'` | Guest → virtual modem **0**: received the byte `A`. |
+| `<1 b'OK\r'` | Virtual modem **1** → guest: sent `OK` followed by a carriage return. |
+| `b'AT\r'` | Python's representation of bytes: `b` and quotes are notation, not transmitted characters. |
+| `\r`, `\n`, `\xNN` | Carriage return, line feed, and a byte written as two hexadecimal digits. |
+| `>1 b''` | Empty read: the guest's transport connection closed. |
+
+The numbers are zero-based indices in the `modems` list in `config.py`, not COM port numbers: `0` is the first modem, WinNT4 (port 9000), and `1` is the second modem, Win95A (port 9001). A command may arrive in several chunks, such as `b'A'`, `b'T'`, and `b'\r'`; read consecutive entries for the same modem and direction together.
+
+Format reference: VirtualModem's [logging setup](https://github.com/starsharp06sharp/VirtualModem/blob/master/common.py) and [traffic logging code](https://github.com/starsharp06sharp/VirtualModem/blob/master/main.py).
+
+## 8. Troubleshooting
 
 | Problem | Solution |
 | --- | --- |
