@@ -146,6 +146,8 @@ The HyperTerminal status should indicate `Connected`. At this point it means tha
 
 ## 6. Test AT commands
 
+For an overview of command and data modes, switching between them, and a command reference, see [Modem basics](./modem-basics.md).
+
 Type `AT` and press Enter. The modem should respond:
 
 ```text
