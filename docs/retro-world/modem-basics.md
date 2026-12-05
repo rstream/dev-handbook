@@ -2,7 +2,7 @@
 
 [← back](./index.md)
 
-A quick reference for the [HyperTerminal modem experiment](./ht-connect.md). For host setup and traffic logs, see [Virtual modem](./virtual-modem.md).
+A quick reference for the [HyperTerminal modem experiment](./hyperterminal/index.md). For host setup and traffic logs, see [Virtual modem](./virtual-modem.md).
 
 ## Operating modes
 
