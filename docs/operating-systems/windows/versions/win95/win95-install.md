@@ -84,44 +84,7 @@ Use the CD's current drive letter in Windows; it need not remain `R:`.
 Cancelling the copy dialog leaves the network driver incomplete.
 Updating it from the CD after Windows starts resolves this problem.
 
-## 5. Install the display driver
-
-Use **VBoxVGA** as the VirtualBox graphics controller and install
-**VBEMP9x** inside Windows 95.
-
-Restart Windows and check that **Display Properties → Settings** opens
-and offers additional color depths and resolutions.
-
-Make sure you installed a correct `display driver` (e.g. SuperVGA 1280x1024), so it will support all resolutions of your graphics card.
-
-## 6. Add widescreen resolutions
-
-Fully shut down the VM.
-
-Open **cmd.exe on the Windows host** and run:
-
-```bat
-"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" setextradata "Win95B" "CustomVideoMode1" "1024x600x16"
-"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" setextradata "Win95B" "CustomVideoMode2" "1280x720x16"
-"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" setextradata "Win95B" "CustomVideoMode3" "1024x600x32"
-"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" setextradata "Win95B" "CustomVideoMode4" "1280x720x32"
-```
-
-Replace `Win95B` if your VM has another name.
-
-Start Windows and open **Display Properties → Settings**.
-Select the appropriate color depth and resolution.
-
-All four combinations are supported by the working configuration:
-
-| Resolution | Color depth |
-| --- | --- |
-| 1024 × 600 | 16-bit or 32-bit |
-| 1280 × 720 | 16-bit or 32-bit |
-
-These settings persist; do not repeat the commands at every startup.
-
-## 7. Check network configuration
+## 5. Check network configuration
 
 Run from **Start → Run**:
 
@@ -139,7 +102,7 @@ ping 192.168.56.1
 
 Replace the address if your host-only network uses another host address.
 
-## 8. Extend PATH permanently
+## 6. Extend PATH permanently
 
 Open from **Start → Run**:
 
@@ -155,7 +118,7 @@ SET PATH=%PATH%;C:\TOOLS
 
 Save the file and restart Windows. Existing PATH entries are preserved.
 
-## 9. Missing Web tab and Quick Launch
+## 7. Missing Web tab and Quick Launch
 
 The **Web** tab in Display Properties and the **Quick Launch** toolbar
 require **Windows Desktop Update**, supplied with Internet Explorer 4.
