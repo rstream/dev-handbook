@@ -6,7 +6,8 @@
 
 [Modem basics](modem-basics.md) - operating modes, mode switching, and basic AT commands\
 [Virtual modem](virtual-modem.md) - set up a virtual modem service for VirtualBox  
-[HyperTerminal](hyperterminal/index.md) - setup, modem connection, text exchange, and file transfer
+[HyperTerminal](hyperterminal/index.md) - setup, modem connection, text exchange, and file transfer\
+[TeraTerm](teraterm.md) - reliable reception on Windows 95, serial port settings, and local echo
 
 ## Editors
 
