@@ -8,7 +8,8 @@ I'm an openSUSE user, so most information is related to this OS (like usage of `
 
 ### Distro-specific topics
 
-[OpenSUSE topics](opensuse/index.md) - installation and setup of openSUSE
+[OpenSUSE topics](opensuse/index.md) - installation and setup of openSUSE  
+[SuSE Linux](suse/index.md) - old S.u.S.E. linux  
 
 ### General topics
 
