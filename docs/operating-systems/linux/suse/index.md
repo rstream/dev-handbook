@@ -7,3 +7,4 @@ Topic about installation and administration of S.u.S.E. Linux.
 ## Installation
 
 [SuSE 4.2 installation](suse42-install.md) - installation of SuSE Linux 4.2  
+[SuSE 4.2 X11 setup](suse42-x11-setup.md) - setup graphics mode (VGA, SVGA)  
