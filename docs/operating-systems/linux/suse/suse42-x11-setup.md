@@ -7,6 +7,8 @@
 1. [VGA16: 16 colours](#1-vga16-16-colours)
 2. [Original BOXV: 8-bit colour](#2-original-boxv-8-bit-colour)
 3. [Experimental BOXV16: 16-bit colour](#3-experimental-boxv16-16-bit-colour)
+4. [Experimental BOXV32: TrueColor](#4-experimental-boxv32-truecolor)
+5. [Widescreen modes: 1024x600 and 1280x720](#5-widescreen-modes-1024x600-and-1280x720)
 
 ## 1. VGA16: 16 colours
 
@@ -217,3 +219,100 @@ xdpyinfo | grep "depth of root"
 The confirmed result was `16 planes`. Modes accepted by the server can be switched with Ctrl+Alt+keypad +/−. A message that the SpeedUp code selection changed because the virtual width is not 1024 is informational.
 
 On this SuSE installation `startx` is a shell function that runs the real script in the background and saves errors to `~/.X.err`. If startup fails, inspect it with `less ~/.X.err`.
+
+## 4. Experimental BOXV32: TrueColor
+
+`XF86_BOXV32` extends BOXV16 with a 32 bpp framebuffer holding 24-bit RGB colour. In the SuSE 4.2 VM it started successfully: `xdpyinfo` reported `24 planes` and XV displayed a JPEG using a TrueColor visual. Packed 24 bpp is not implemented. Further testing of mode switching and restoration is needed.
+
+### Install the server
+
+Transfer `drivers/boxv-svga/boxv32/XF86_BOXV32` to the guest and copy it alongside the existing servers. Substitute the actual transfer location for `/data/temp`:
+
+```sh
+cp /data/temp/XF86_BOXV32 /usr/X11R6/bin/XF86_BOXV32
+chmod 755 /usr/X11R6/bin/XF86_BOXV32
+```
+
+### Configure and test 32 bpp
+
+In `/etc/XF86Config`, add a `Display` subsection to the `Screen` section with `Driver "svga"`, keeping the existing 8- and 16-bit subsections:
+
+```text
+    Subsection "Display"
+        Depth    32
+        Modes    "800x600"
+        ViewPort 0 0
+        Virtual  800 600
+    EndSubsection
+```
+
+Keep `DefaultColorDepth 16` for the first test. Exit X and start the new server explicitly from a plain text console:
+
+```sh
+/usr/X11R6/bin/startx -- /usr/X11R6/bin/XF86_BOXV32 -bpp 32
+```
+
+In an X terminal run `xdpyinfo | grep "depth of root"`. The expected result is `24 planes`: the colour depth is 24 bits even though each framebuffer pixel occupies 32 bits. Open a JPEG in XV to check the colours. If the startup fails, capture the output:
+
+```sh
+/usr/X11R6/bin/startx -- /usr/X11R6/bin/XF86_BOXV32 -bpp 32 > /root/boxv32.log 2>&1
+less /root/boxv32.log
+```
+
+### Select BOXV32 for normal startup
+
+After the test, exit X and update the link, assuming the SuSE link chain verified in section 2:
+
+```sh
+ln -sf /usr/X11R6/bin/XF86_BOXV32 /var/X11R6/bin/X
+```
+
+To request 32 bpp by default, change `DefaultColorDepth 16` to `DefaultColorDepth 32` in the enclosing `Screen` section and run `startx`. This default setting has not yet been confirmed in the guest; the explicit `-bpp 32` startup above is the tested path. To return to BOXV16, restore the link to `/usr/X11R6/bin/XF86_BOXV16` and set `DefaultColorDepth 16`.
+
+## 5. Widescreen modes: 1024x600 and 1280x720
+
+These custom modes have been tried with `XF86_BOXV16`: 1024x600 worked at 8 and 16 bpp, and 1280x720 worked at 16 bpp. The 1280x720 mode at 8 bpp is configured below but has not been separately checked. At 200% VirtualBox zoom, 1280x720 fills a 2560x1440 host display.
+
+### Define the modes
+
+Edit `/etc/XF86Config`. In the existing `Monitor` section with `Identifier "vboxmonitor"`, add these lines before `EndSection`:
+
+```text
+    # 1024x600 @ 62.5 Hz
+    Modeline "1024x600" 75 1024 1080 1184 1600 600 603 609 750
+    # 1280x720 @ 62.5 Hz
+    Modeline "1280x720" 75 1280 1328 1440 1600 720 723 728 750
+```
+
+Both use a 75 MHz pixel clock, 46.875 kHz horizontal scan and 62.5 Hz vertical refresh. The `Device` section should still have its old `Clocks` line commented out as described in section 2; BOXV supplies the clock. Keep the configured `HorizSync 30-65` and `VertRefresh 50-70` for this VM.
+
+### Select a widescreen desktop
+
+In the `Screen` section with `Driver "svga"`, set the `Display` subsections for the depths you intend to use to the same mode list and virtual size. For BOXV32 include the 32 bpp subsection:
+
+```text
+    Subsection "Display"
+        Depth    8
+        Modes    "1280x720" "1024x600" "800x600" "640x480"
+        ViewPort 0 0
+        Virtual  1280 720
+    EndSubsection
+
+    Subsection "Display"
+        Depth    16
+        Modes    "1280x720" "1024x600" "800x600" "640x480"
+        ViewPort 0 0
+        Virtual  1280 720
+    EndSubsection
+
+    Subsection "Display"
+        Depth    32
+        Modes    "1280x720" "1024x600" "800x600" "640x480"
+        ViewPort 0 0
+        Virtual  1280 720
+    EndSubsection
+```
+
+Choose `DefaultColorDepth 16` or `32` for the selected server in the enclosing `Screen` section. The first usable `Modes` entry determines the initial resolution. `Virtual 1280 720` allocates a desktop large enough for the largest listed mode; when a smaller mode is selected, the visible area can pan across that desktop. If you prefer a fixed 1024x600 desktop, put that mode first and set `Virtual 1024 600`, but 1280x720 will then be rejected.
+
+Save the file and start a fresh X session from a regular console shell, outside Midnight Commander. Check `xdpyinfo | grep "depth of root"`: expect `16 planes` for 16 bpp or `24 planes` for 32 bpp. The user confirmed the 1280x720 desktop at 16 bpp and displayed a 1280x720 JPEG in TrueColor with BOXV32. Switching modes while X is running via Ctrl+Alt+keypad +/− caused incomplete repainting of the background in this VM; restart X after changing the preferred mode in the configuration.
