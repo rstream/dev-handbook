@@ -40,6 +40,8 @@
 [\$_GET](requests/php-req-get.md) - GET request parameters  
 [\$_POST](requests/php-req-post.md) - POST request parameters
 
+[Sessions and login](requests/php-sessions.md) - session storage, login, and logout
+
 ### Responses
 
 [HTTP response codes](responses/php-response-codes.md) - set status codes, return errors, and redirect
