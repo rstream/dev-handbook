@@ -14,6 +14,7 @@
 7. [Configure networking and mail](#configure-networking-and-mail)
 8. [Reboot and complete first-login setup](#reboot-and-complete-first-login-setup)
 9. [Start and shut down](#start-and-shut-down)
+10. [Slow SMTP init](#slow-smtp-init)
 
 ## Configure the VirtualBox machine
 
@@ -138,3 +139,8 @@ shutdown -h now
 ```
 
 Wait for `System halted`, then power off the VM if it remains running. To reboot, use `shutdown -r now`.
+
+## Slow SMTP init
+
+Open `/etc/rc.config`:  
+Replace `SMTP="yes"` with `SMTP="no"`.
