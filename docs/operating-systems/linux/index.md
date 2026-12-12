@@ -24,14 +24,26 @@ I'm an openSUSE user, so most information is related to this OS (like usage of `
 
 ## Software on Linux
 
+### File managers
+
+[Midnight Commander](soft/linux-mc.md) - Midnight Commander console file manager  
 [Double Commander](soft/linux-doublecmd.md) - Double Commander file manager  
+
+### Web
+
 [Chrome](soft/linux-chrome.md) - Google Chrome browser  
 [Telegram](soft/linux-telegram.md) - Telegram messenger  
 [Viber](soft/linux-viber.md) - Viber messenger  
 [qBittorrent](soft/linux-qbittorrent.md) - qBittorrent torrent client  
+
+### Connectivity
+
+[minicom](soft/linux-minicom.md) - modem terminal  
+
+### Other
+
 [Webcam software](soft/linux-webcam.md) - software for webcam usage  
 [Gimp](soft/linux-gimp.md) - Gimp image editor  
-[Midnight Commander](soft/linux-mc.md) - Midnight Commander console file manager  
 [KDE Partition Manager](soft/linux-kde-partition-manager.md) - manage disks, partitions and file systems  
 [VirtualBox](soft/linux-vbox.md) - manage virtual machines  
 
