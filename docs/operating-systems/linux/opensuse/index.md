@@ -13,9 +13,10 @@ Topic about installation and administration of openSUSE.
 
 ## Setup
 
+[Basic setup](suse-basic-setup.md) - basic post-install setup  
 [Troubleshooting](suse-troubleshooting.md) - fixing issues with openSUSE
 
 [OPI](suse-opi.md) - OBS Package Installer (install packages from community repositories)  
 [Cockpit](suse-cockpit.md) - Cockpit - Linux administration panel  
-[Basic setup](suse-basic-setup.md) - basic post-install setup  
+
 

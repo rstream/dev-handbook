@@ -19,15 +19,13 @@ Make minimize/maximize/close buttons large and square:
 
 Choose "Plastik".
 
-## Codecs
+## General font size
 
-New recommended way to install codecs - using [OPI](suse-opi.md) (OBS Package Installer).
+On HiDPI screens fonts may look small.
 
-```bash
-opi codecs
-```
-
-This command will add Packman repository and install codecs from there.
+How to fix:
+* Go to `System > System Settings > Text & Fonts > Fonts`.
+* Slightly increase size of all font categories
 
 ## Terminal font
 
@@ -38,3 +36,13 @@ To set up font size for Konsole:
 * Mark it as default
 * Edit the new profile
 * On the `Appearance` section set the font size
+
+## Codecs
+
+New recommended way to install codecs - using [OPI](suse-opi.md) (OBS Package Installer).
+
+```bash
+opi codecs
+```
+
+This command will add Packman repository and install codecs from there.
