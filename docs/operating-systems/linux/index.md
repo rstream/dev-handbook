@@ -22,6 +22,10 @@ I'm an openSUSE user, so most information is related to this OS (like usage of `
 [Command basics](cli/command-basics.md) - general command syntax, options and help  
 [Navigation](cli/navigation.md) - basic directory navigation in terminal
 
+### Administration
+
+[Flatpak](admin/flatpak.md) - Flatpak (alternative package installer)
+
 ## Software on Linux
 
 ### File managers
