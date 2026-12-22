@@ -60,3 +60,25 @@ Go to:
 > File > Preferences > Settings > Text Editor > Files
 
 Set the **"Default Path"** field to your desired folder.
+
+## 6. Set font size for File Explorer (left panel)
+
+This cannot be done natively, so you have to install the extension **"Custom UI Style"** from `subframe7536`.  
+The extension changes VS Code source files (stylesheet), so you have to grant yourself access to these files:
+```sh
+sudo chown -R "$(whoami)" /usr/share/code/resources/app
+```
+
+`Ctrl+Shift+P` > `Preferences: Open User Settings (JSON)`
+
+add the option (font size 15px):
+```json
+"custom-ui-style.stylesheet": {
+    ".explorer-folders-view .explorer-item": {
+        "font-size": "15px !important"
+    }
+}
+```
+
+Restart extension (it may ask to restart the app - do it as well):  
+`Ctrl+Shift+P` > `Custom UI Style: Reload`
