@@ -8,6 +8,7 @@ Modern and fast rust-based code editor.
 
 [Installation](setup/zed-install.md) - install Zed editor  
 [General setup](setup/zed-general.md) - basic setup  
+[Codex](setup/zed-codex.md) - using Codex with Zed  
 
 ## Development usage
 
