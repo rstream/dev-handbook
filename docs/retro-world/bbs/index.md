@@ -5,6 +5,7 @@
 ## Setup
 
 [Set up Wild Cat 5](wc5-setup.md) - set up Wild Cat 5 for incoming calls on VirtualBox client  
+[Create Sysop](wc5-create-sysop.md) - create a sysop user (BBS admin)  
 [Access profiles](wc5-access-profiles.md) - set up access profiles for difference user groups  
 
 ## Usage
