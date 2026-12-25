@@ -42,7 +42,7 @@ I'm an openSUSE user, so most information is related to this OS (like usage of `
 
 ### Connectivity
 
-[minicom](soft/linux-minicom.md) - modem terminal  
+[minicom](soft/linux-minicom.md) - text mode modem terminal  
 
 ### Other
 
