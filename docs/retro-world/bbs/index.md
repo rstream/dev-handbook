@@ -10,4 +10,5 @@
 
 ## Usage
 
-[Messages](wc5-messages.md) - Using messages in Wild Cat
+[Messages](wc5-messages.md) - Using messages in Wild Cat  
+[Files](wc5-files.md) - Upload/download files  
