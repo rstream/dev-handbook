@@ -13,6 +13,20 @@ In this Windows 95 setup, TeraTerm receives data reliably without loss. HyperTer
 
 Close HyperTerminal before opening the same COM port in TeraTerm.
 
+## File download
+
+### Download directory
+
+To set up directory for file download (xmodem/ymodem/zmodem) - from other terminal app of BBS:  
+`File` > `Change Directory...`
+
+### BBS file download
+
+After you started file download in your BBS, you need to initiate the download process via Teraterm:  
+`File` > `Transfer` > `ZMODEM` > `Receive`
+
+After download is completed the popup window with 100% progress may be visible for a minute, you just have to wait.
+
 ## Terminal settings
 
 ### Local echo
