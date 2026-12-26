@@ -31,8 +31,22 @@ npx tsc --project tsconfig.app.json
 Key fields:
 
 - `compilerOptions` - TypeScript compiler settings.
-- `target` - JavaScript language version emitted by the compiler.
-- `module` - JavaScript module format for emitted files.
+- <details>
+  <summary><code>target</code> - JavaScript language version emitted by the compiler.</summary>
+
+  - **ES2020** - website with wide audience
+  - **ES2022** - modern web apps
+  - **ES2024** - node.js v24+
+
+  </details>
+- <details>
+    <summary><code>module</code> - JavaScript module format for emitted files.</summary>
+
+    - **ES2022** - for modern browsers
+    - **NodeNext** - for node.js
+    - **Preserve** - for Webpack/Vite (keeps the original format of import/export)
+
+  </details>
 - `rootDir` - root folder used for building output paths.
 - `outDir` - folder where compiled files are written.
 - `include` - files to be compiled by TSC.
