@@ -99,7 +99,9 @@ Categories=TextEditor;Development;IDE;
 * DC: right-click on the folder, `Open with > Other...`
 * Under "Development" group choose Zed and select "Save association"
 
-## Turn off font ligatures
+## Font settings
+
+### Turn off font ligatures
 
 To disable transformation of "->", "=>", "!=" into special symbols - change the editor font from ".ZedMono" to something different (like "Droid Sans Mono" - used in VS Code).
 
@@ -111,3 +113,18 @@ Or add to `settings.json`:
   "buffer_font_family": "Droid Sans Mono"
 }
 ```
+
+### Set UI font size
+
+This setting si applicable for:
+* folder tree view
+* tab titles
+* window title
+
+Go to `Settings > Appearance > UI Font`:  
+* change the `Font size` option (Font size for UI elements)
+
+### Set editor font size
+
+Go to `Settings > Appearance > Buffer Font`:
+* change the `Font size` option (Font size for editor text)
