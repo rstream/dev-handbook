@@ -69,7 +69,9 @@ Result:
 { "id": 1, "name": "John", "age": 35 }
 ```
 
-Note: there's no `fetchColumn`, so you need to fetch the whole line - and read a column from the object.
+> Returns `undefined` when no lines found
+
+Note: there's no `fetchColumn`, so you need to fetch the whole line - and read a column from the object (to optimize performance make sure your query does not load unnecessary columns).
 
 ### Get multiple lines (as `fetchAll()` in PHP)
 
@@ -87,6 +89,8 @@ Result:
     { "id": 3, "name": "Mark", "age": 42 }
 ]
 ```
+
+> Returns empty array (`[]`) when no lines found
 
 ### Number of changed records (as `rowCount()` in PHP)
 
@@ -107,3 +111,23 @@ const result = db.prepare(`
 
 const userId = result.lastInsertRowid;
 ```
+
+> Returns the ID of **last** successful insert, so if the last one was not successful - it stores the ID of **previous** insert!
+
+## Data types
+
+SQLite has fewer storage classes than PostgreSQL:
+
+| Storage class | Value |
+| --- | --- |
+| `NULL` | Missing value |
+| `INTEGER` | Signed integer, up to 64 bits |
+| `REAL` | 64-bit floating-point number |
+| `TEXT` | Text string |
+| `BLOB` | Binary data |
+
+Unlike PostgreSQL, SQLite normally uses dynamic typing: a column's declared type determines its affinity (preferred type), but generally does not prevent storing values of other storage classes. SQLite may convert values according to that affinity. For stricter type enforcement, use a `STRICT` table.
+
+SQLite has no separate Boolean or date/time storage class. Booleans are usually stored as `INTEGER` values `0` and `1`; dates can be stored as ISO 8601 `TEXT`, Unix time in seconds as `INTEGER`, or Julian day numbers as `REAL`. A declaration such as `VARCHAR(255)` does not enforce the length limit.
+
+See [SQLite datatypes](https://www.sqlite.org/datatype3.html) for details.
