@@ -12,4 +12,5 @@ Modern and fast rust-based code editor.
 
 ## Development usage
 
-[PHP development](dev/zed-php.md) - Set up editor for PHP development  
+[PHP development](dev/zed-php.md) - set up editor for PHP development  
+[TypeScript](dev/zed-ts.md) - set up editor for TypeScript  
