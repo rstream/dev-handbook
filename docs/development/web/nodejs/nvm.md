@@ -19,7 +19,14 @@ Native Windows uses a separate project, nvm-windows, with different commands.
 - [Global packages](#global-packages)
 - [Remove versions](#remove-versions)
 
-## Check NVM
+## Check/install NVM
+
+### Windows
+
+Download the stable version:  
+https://github.com/nvm-windows/nvm
+
+### Linux
 
 Follow the official [installation instructions](https://github.com/nvm-sh/nvm#installing-and-updating), then reopen the terminal.
 
@@ -30,6 +37,30 @@ nvm help
 ```
 
 NVM is a shell function, so use `command -v nvm` to check availability.
+
+### NVM 2.x notes
+
+#### Installation modes
+
+New version of NVM has 2 operating modes:
+* link (old one: you should manually choose node version via `nvm use`)
+* shim (ability to autodetect node version on a per-project basis)
+
+#### Version selection
+
+Version detection priority for `shim` mode:
+
+1. Text file `.nvmrc` in project root with version number
+2. Text file `.node-version` in project root with version number
+3. `package.json` section:
+```json
+{
+    "engines": {
+        "node": "26.15.1"
+    }
+}
+```
+4. Version selected by `nvm use`
 
 ## List versions
 
