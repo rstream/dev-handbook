@@ -30,3 +30,7 @@
 [Directories](file-system/directories.md) - create, read, rename, delete, and check directories  
 [Stats](file-system/stats.md) - inspect path type, size, and dates  
 [Streams](file-system/streams.md) - read and write large files with streams  
+
+## Working with Databases
+
+[SQLite](db/node-sqlite.md) - working with SQLite database
