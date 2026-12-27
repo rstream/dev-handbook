@@ -6,16 +6,24 @@ TypeScript is JavaScript with static types. This section skips JavaScript basics
 
 ## Project setup
 
-[Packages](setup/packages.md) - working minimum for installing TypeScript in a project  
+[Packages](setup/packages.md) - working minimum for installing TypeScript in a project
+
+### tsconfig.json
+
 [tsconfig basics](config/tsconfig-basics.md) - purpose of `tsconfig.json`, `tsc`, `noEmit`, `include`, `exclude`  
 [Config file scope](config/tsconfig-files-scope.md) - which files belong to a project and how TypeScript finds configs  
-[Extends and merging](config/tsconfig-extends-merge.md) - how `extends` works, what is replaced, what is inherited  
-[Compiler options](config/tsconfig-compiler-options.md) - common options and their practical effect  
-[Modules](config/tsconfig-modules.md) - `module`, `moduleResolution`, ESM, CommonJS, bundler mode  
-[JSX](config/tsconfig-jsx.md) - JSX settings for React/Preact-style projects  
 [Build output](config/tsconfig-build-output.md) - `outDir`, `rootDir`, source maps, declaration output  
+
+[Compiler options](config/tsconfig-compiler-options.md) - common options and their practical effect  
+[Modules](config/tsconfig-modules.md) - `module`, `moduleResolution`, ESM, CommonJS, bundler mode
+
+[Extends and merging](config/tsconfig-extends-merge.md) - how `extends` works, what is replaced, what is inherited  
 [Strictness](config/tsconfig-strictness.md) - `strict` and related checks worth enabling  
 [Paths](config/tsconfig-paths.md) - `baseUrl`, `paths`, aliases, and runtime caveats  
+
+[Multiple configs](config/tsconfig-multi.md) - setup with multiple configs  
+
+[JSX](config/tsconfig-jsx.md) - JSX settings for React/Preact-style projects
 
 ## Language
 
