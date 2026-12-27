@@ -105,6 +105,19 @@ Categories=TextEditor;Development;IDE;
 
 To disable transformation of "->", "=>", "!=" into special symbols - change the editor font from ".ZedMono" to something different (like "Droid Sans Mono" - used in VS Code).
 
+#### By special setting
+
+Add to `settings.json`:
+```json
+{
+  "buffer_font_features": {
+    "calt": false
+  }
+}
+```
+
+#### By different font selection 
+
 Go to `Settings > Appearance > UI Font` and in the `Buffer Font` section set `Font Family` to "Droid Sans Mono".
 
 Or add to `settings.json`:
