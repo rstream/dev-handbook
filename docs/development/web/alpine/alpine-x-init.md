@@ -2,6 +2,8 @@
 
 [← back](index.md)
 
+## General
+
 The `x-init` directive runs a JavaScript expression when Alpine initializes an
 element. It is useful for one-time setup, such as loading data, setting initial
 state, or starting a third-party library.
@@ -21,6 +23,10 @@ Alpine has finished rendering the current DOM updates, use `$nextTick`:
 ```html
 <div x-init="$nextTick(() => console.log('Rendered'))"></div>
 ```
+
+## Typical usage
+
+> Put any async initialization that changes the model (`x-data`) inside `x-init`, or changes will not be rendered, since your async code will modify the model object itself, but not the Alpine reactive wrapper. 
 
 ## `init` method caveat
 
